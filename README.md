@@ -45,7 +45,7 @@ flowchart LR
 MuleGuard addresses these gaps with a real-time financial crime and money mule intelligence platform that combines:
 
 - **12-Rule Behavioral Fraud Engine:** Evaluates live transactions across velocity (< 1 min), circular transfers, shared device/IP linkage, fan-out/fan-in clustering, threshold structuring (₹1L / ₹2L), smurfing, unusual IST hours (12–3 AM), rapid cross-jurisdiction hops, bank/KYC verification, and IP geolocation checks, with optional OpenRouter AI pattern scoring (getEnhancedAIScore).
-- **Live 2D Identity & Transaction Graph:** Streams flagged and legitimate transfers over Socket.IO into an interactive eact-force-graph-2d canvas so analysts can immediately spot mule rings and cluster topology.
+- **Live 2D Identity & Transaction Graph:** Streams flagged and legitimate transfers over Socket.IO into an interactive `react-force-graph-2d` canvas so analysts can immediately spot mule rings and cluster topology.
 - **Integrated Triage & Reporting:** Equips analysts with InvestigateModal for inspecting telemetry and executing Block, Investigate, or Clear actions (PATCH /transaction/:id/:action), alongside /analytics and /report/fraud CSV/JSON exports.
 
 ---
@@ -54,7 +54,7 @@ MuleGuard addresses these gaps with a real-time financial crime and money mule i
 
 MuleGuard is structured as a decoupled real-time streaming pipeline with an Express 5 + Socket.IO backend (server.js), MongoDB persistence (with automatic in-memory fallback), and a React 19 + Vite surveillance frontend (client/).
 
-`mermaid
+```mermaid
 flowchart TD
     Sim["Live Transaction & Attack Simulator"] --> Engine["12-Rule Behavioral Engine (server.js)"]
     Engine -->|"Optional LLM Scoring"| AI["OpenRouter AI (getEnhancedAIScore)"]
@@ -65,7 +65,7 @@ flowchart TD
     Client --> Graph["2D Identity Graph (react-force-graph-2d)"]
     Client --> Triage["InvestigateModal & Action API (PATCH /transaction/:id/:action)"]
     Client --> Analytics["Analytics & CSV/JSON Reports (/analytics, /report/fraud)"]
-`
+```
 
 ---
 
@@ -135,7 +135,7 @@ flowchart TD
 
 ## 🔒 License
 
-Copyright &copy; 2024–2026 **Tharunkumar K**. All Rights Reserved. Governed by the proprietary terms in [LICENSE.md](LICENSE.md).
+Copyright &copy; **Tharunkumar K**. All Rights Reserved. Governed by the proprietary terms in [LICENSE.md](LICENSE.md).
 
 <!--
 SEO & Recruiter Metadata:
