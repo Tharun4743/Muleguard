@@ -32,6 +32,51 @@ flowchart LR
 
 ---
 
+## Existing Solutions & Critical Gaps
+
+- **Static Rule Engines & Batch Processing:** Traditional anti-money laundering (AML) and fraud systems rely on static threshold checks or overnight batch jobs, allowing high-velocity money mule rings to layer and cash out funds before alerts are generated.
+- **Siloed Transaction Views:** Conventional dashboards inspect individual transactions in isolation, missing multi-hop circular flows (A ↔ B), fan-out/fan-in mule clustering, and shared device/IP linkages across seemingly unrelated accounts.
+- **Opaque Alerting & Slow Triage:** Analysts often lack unified context—such as device fingerprints, geolocation hops, and behavioral reasons—slowing down investigation and increasing false-positive fatigue.
+
+---
+
+## Proposed Solution
+
+MuleGuard addresses these gaps with a real-time financial crime and money mule intelligence platform that combines:
+
+- **12-Rule Behavioral Fraud Engine:** Evaluates live transactions across velocity (< 1 min), circular transfers, shared device/IP linkage, fan-out/fan-in clustering, threshold structuring (₹1L / ₹2L), smurfing, unusual IST hours (12–3 AM), rapid cross-jurisdiction hops, bank/KYC verification, and IP geolocation checks, with optional OpenRouter AI pattern scoring (getEnhancedAIScore).
+- **Live 2D Identity & Transaction Graph:** Streams flagged and legitimate transfers over Socket.IO into an interactive eact-force-graph-2d canvas so analysts can immediately spot mule rings and cluster topology.
+- **Integrated Triage & Reporting:** Equips analysts with InvestigateModal for inspecting telemetry and executing Block, Investigate, or Clear actions (PATCH /transaction/:id/:action), alongside /analytics and /report/fraud CSV/JSON exports.
+
+---
+
+## Technical Approach & System Architecture
+
+MuleGuard is structured as a decoupled real-time streaming pipeline with an Express 5 + Socket.IO backend (server.js), MongoDB persistence (with automatic in-memory fallback), and a React 19 + Vite surveillance frontend (client/).
+
+`mermaid
+flowchart TD
+    Sim["Live Transaction & Attack Simulator"] --> Engine["12-Rule Behavioral Engine (server.js)"]
+    Engine -->|"Optional LLM Scoring"| AI["OpenRouter AI (getEnhancedAIScore)"]
+    AI --> Risk["Risk Scoring & Alerting (>70% Flag Threshold)"]
+    Engine --> Risk
+    Risk <--> DB[("MongoDB / Mongoose\n(In-Memory Fallback)")]
+    Risk -->|"Socket.IO Real-Time Events"| Client["React 19 + Vite Dashboard (client/)"]
+    Client --> Graph["2D Identity Graph (react-force-graph-2d)"]
+    Client --> Triage["InvestigateModal & Action API (PATCH /transaction/:id/:action)"]
+    Client --> Analytics["Analytics & CSV/JSON Reports (/analytics, /report/fraud)"]
+`
+
+---
+
+## Impact
+
+- **Sub-Second Mule Ring Detection:** Replaces delayed batch reviews with real-time Socket.IO streaming and automated risk scoring (>70% flag threshold) to surface coordinated mule activity as it happens.
+- **Visual Network Intelligence:** Turns flat transaction logs into an interactive 2D force-directed identity graph, enabling investigators to trace multi-hop money flows and shared device/IP clusters at a glance.
+- **Streamlined Analyst Workflow:** Centralizes telemetry, behavioral flag reasons, analyst notes, and one-click triage actions alongside exportable CSV/JSON fraud reports for compliance and audit readiness.
+
+---
+
 ## ✨ Key Features
 
 - **12-Rule Behavioral Fraud Engine:** Scores live transfers across high-velocity activity (`< 1 min`), circular flows (`A ↔ B`), shared device/IP linkage, fan-out & fan-in mule clustering, threshold structuring (`₹1L` / `₹2L`), smurfing, unusual IST hours (`12–3 AM`), rapid cross-jurisdiction hops, bank/KYC verification, and IP geolocation checks.
